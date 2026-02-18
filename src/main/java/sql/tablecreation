@@ -1,0 +1,64 @@
+ 
+CREATE TABLE departments ( 
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, 
+    name VARCHAR(100) NOT NULL UNIQUE, 
+    description VARCHAR(255), 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP 
+); 
+ 
+CREATE TABLE employees ( 
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, 
+    employee_code VARCHAR(20) NOT NULL UNIQUE, 
+    first_name VARCHAR(50) NOT NULL, 
+    last_name VARCHAR(50) NOT NULL, 
+    email VARCHAR(100) NOT NULL UNIQUE, 
+    phone VARCHAR(15), 
+    designation VARCHAR(100), 
+    department_id BIGINT, 
+    date_of_joining DATE NOT NULL, 
+    salary DECIMAL(12,2) NOT NULL, 
+    is_active BOOLEAN DEFAULT TRUE, 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
+    FOREIGN KEY (department_id) REFERENCES departments(id) 
+); 
+ 
+CREATE TABLE leave_types ( 
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, 
+    name VARCHAR(50) NOT NULL UNIQUE, 
+    description VARCHAR(255), 
+    max_days_per_year INT NOT NULL, 
+    is_paid BOOLEAN DEFAULT TRUE, 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
+); 
+ 
+CREATE TABLE leave_requests ( 
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, 
+    employee_id BIGINT NOT NULL, 
+    leave_type_id BIGINT NOT NULL, 
+    start_date DATE NOT NULL, 
+    end_date DATE NOT NULL, 
+    total_days INT NOT NULL, 
+    reason VARCHAR(500), 
+    status VARCHAR(20) DEFAULT 'PENDING', 
+    remarks VARCHAR(255), 
+    applied_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
+    FOREIGN KEY (employee_id) REFERENCES employees(id), 
+    FOREIGN KEY (leave_type_id) REFERENCES leave_types(id) 
+); 
+ 
+CREATE TABLE leave_balances ( 
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, 
+    employee_id BIGINT NOT NULL, 
+    leave_type_id BIGINT NOT NULL, 
+year INT NOT NULL, 
+Leave Management System - Student Assignment 
+total_allocated INT NOT NULL, 
+total_used INT DEFAULT 0, 
+total_remaining INT NOT NULL, 
+FOREIGN KEY (employee_id) REFERENCES employees(id), 
+FOREIGN KEY (leave_type_id) REFERENCES leave_types(id), 
+UNIQUE KEY uk_emp_leave_year (employee_id, leave_type_id, year) 
+); 

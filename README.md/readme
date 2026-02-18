@@ -1,0 +1,88 @@
+1.The Leave Management System is a Spring Boot REST API application to automate employee leave management. It allows organizations to manage departments, employees, leave types, leave requests, leave balances, and generate payroll reports with leave deductions. The system improves transparency, reduces errors, and simplifies payroll processing.
+
+2.Technologies Used
+
+Java 21, Spring Boot
+
+MySQL
+
+JPA & Hibernate
+
+Maven
+
+Postman for API testing
+
+3.Project Structure
+leave-management-system/
+│
+├─ src/main/java/com/klu/leavemanagement/
+│   ├─ controller/        
+│   ├─ entity/            
+│   ├─ repository/        
+│   ├─ service/           
+│   ├─ dto/               
+│   └─ exception/         
+│
+├─ src/main/resources/
+│   └─ application.properties
+│
+├─ sql/
+│   └─ leave_management.sql  
+│
+└─ pom.xml
+
+4.Database Design
+
+Tables: departments, employees, leave_types, leave_requests, leave_balances
+Relationships:
+
+One Department → Many Employees
+
+One Employee → Many Leave Requests
+
+One Leave Type → Many Leave Requests
+
+One Employee → Many Leave Balances
+
+5.Setup Instructions
+
+Clone the repository:
+
+git clone <repository-url>
+cd leave-management-system
+
+
+Create Database: run leave_management.sql in MySQL
+
+Configure application.properties with database credentials
+
+Build & Run:
+
+6.mvn clean install
+mvn spring-boot:run
+
+API Endpoints
+
+Departments: /api/departments (GET, POST, PUT, DELETE)
+
+Employees: /api/employees (GET, POST, PUT, DELETE)
+
+Leave Types: /api/leave-types (GET, POST, PUT, DELETE)
+
+Leave Requests: /api/leave-requests (GET, POST, PUT /approve /reject, DELETE)
+
+Leave Balances: /api/leave-balances/employee/{empId} (GET, POST initialize)
+
+Payroll Reports: /api/payroll/report/{month}/{year} (monthly), /api/payroll/report/employee/{empId}/{year} (annual)
+
+7.Exception Handling
+
+ResourceNotFoundException for missing records
+
+GlobalExceptionHandler returns proper HTTP status and messages
+
+8.Testing
+
+Use Postman to test all CRUD operations, leave approvals, leave balances, and payroll reports
+
+Verify leave balance updates and payroll deductions

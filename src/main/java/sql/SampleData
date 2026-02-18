@@ -1,0 +1,10 @@
+INSERT INTO departments (name, description) VALUES 
+('Engineering', 'Software Development Team'), 
+('Human Resources', 'HR and Recruitment'), 
+('Finance', 'Accounts and Finance');
+ 
+INSERT INTO leave_types (name, description, max_days_per_year, is_paid) VALUES 
+('Casual Leave', 'For personal work', 12, TRUE), 
+('Sick Leave', 'Medical leave', 10, TRUE), 
+('Earned Leave', 'Accumulated privilege leave', 15, TRUE), 
+('Loss of Pay', 'Unpaid leave', 365, FALSE); 
